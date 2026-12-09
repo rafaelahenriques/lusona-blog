@@ -1,0 +1,24 @@
+title: Lusona
+description: Process blog for Lusona, an interactive sand installation about Chokwe sona. Devine passion project by Rafaela Henriques.
+author: Rafaela Henriques
+lang: en
+
+# Project site: https://rafaelahenriques.github.io/lusona-blog/
+url: https://rafaelahenriques.github.io
+baseurl: /lusona-blog
+
+permalink: /:year/:month/:title/
+markdown: kramdown
+timezone: Europe/Brussels
+
+# Categories used on the blog, in this order
+category_list:
+  - Research
+  - Story
+  - Design
+  - Development
+  - Feedback
+  - Planning
+
+exclude:
+  - README.md
