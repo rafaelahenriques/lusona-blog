@@ -1,30 +1,48 @@
 ---
-layout: default
+layout: home
 ---
-<section class="intro">
-  <h1>Draw a lusona in sand. Then its story plays on the wall.</h1>
-  <p>Process blog for Lusona, an interactive sand installation about the sand drawings of the Chokwe and Luchazi peoples of eastern Angola.</p>
+<section class="hero">
+  <div class="dots" aria-hidden="true"></div>
+  <h1 class="wordmark">Lusona</h1>
+  <p class="hero-sub">An interactive sand installation · Process blog</p>
+  <p class="hero-line">Draw a lusona in sand. Then its story plays on the wall.</p>
+  <dl class="credits hero-credits">
+    <div><dt>Maker</dt><dd>Rafaela Henriques</dd></div>
+    <div><dt>Story</dt><dd>The path to God</dd></div>
+    <div><dt>Programme</dt><dd>Devine, Howest</dd></div>
+    <div><dt>Final</dt><dd>7 Feb 2027</dd></div>
+  </dl>
 </section>
 
 <section class="questions">
-  <h2>Every log answers five questions</h2>
+  <p class="label">Every log answers five questions</p>
   <ol>
-    <li>Which resources did I consult?</li>
-    <li>What feedback did I receive?</li>
-    <li>What technologies did I investigate? Benchmarks?</li>
-    <li>What difficulties did I encounter? What am I stuck on?</li>
-    <li>What is my plan of action for the next step?</li>
+    <li><span>01</span>Which resources did I consult?</li>
+    <li><span>02</span>What feedback did I receive?</li>
+    <li><span>03</span>What technologies did I investigate? Benchmarks?</li>
+    <li><span>04</span>What difficulties did I encounter? What am I stuck on?</li>
+    <li><span>05</span>What is my plan of action for the next step?</li>
   </ol>
 </section>
 
-<ul class="post-list">
-  {% for post in site.posts %}
-  <li>
-    <a href="{{ post.url | relative_url }}">
-      <p class="post-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></p>
-      <h2>{{ post.title }}</h2>
-      <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 180 }}</p>
-    </a>
-  </li>
-  {% endfor %}
-</ul>
+<section class="logs" id="logs">
+  <p class="label">Logs <span>{{ site.posts | size }}</span></p>
+  <ul>
+    {% for post in site.posts %}
+    {% assign n = forloop.rindex %}
+    {% assign words = post.content | number_of_words %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <span class="log-no">Nº{{ n }}</span>
+        <span class="log-title">{{ post.title }}</span>
+        <span class="log-summary">{{ post.summary | default: post.excerpt | strip_html | truncate: 140 }}</span>
+        <dl class="credits">
+          <div><dt>Date</dt><dd>{{ post.date | date: "%-d %b %Y" }}</dd></div>
+          <div><dt>Read</dt><dd>{{ words | divided_by: 200 | plus: 1 }} min</dd></div>
+        </dl>
+        <span class="log-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

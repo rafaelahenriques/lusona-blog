@@ -1,10 +1,8 @@
 ---
-layout: default
+layout: page
 title: About
 permalink: /about/
 ---
-
-<article class="post" markdown="1">
 
 # About
 
@@ -22,12 +20,10 @@ Can drawing a lusona in sand help visitors remember the story it tells?
 
 ## How this blog works
 
-Every post is a process log that answers the same five questions:
+Every log answers the same five questions:
 
 1. Which resources did I consult?
 2. What feedback did I receive?
 3. What technologies did I investigate? Benchmarks?
 4. What difficulties did I encounter? What am I stuck on?
 5. What is my plan of action for the next step? What would I approach differently or investigate further?
-
-</article>

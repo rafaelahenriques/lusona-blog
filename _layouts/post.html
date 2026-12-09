@@ -1,16 +1,45 @@
 ---
 layout: default
 ---
-<article class="post">
-  <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
-  <h1>{{ page.title }}</h1>
-  <nav class="toc" aria-label="In this log">
-    <a href="#1-resources-i-consulted">Resources</a>
-    <a href="#2-feedback-i-received">Feedback</a>
-    <a href="#3-technologies-i-investigated">Technologies</a>
-    <a href="#4-difficulties">Difficulties</a>
-    <a href="#5-next-steps">Next steps</a>
+{% assign n = 0 %}
+{% for p in site.posts reversed %}{% if p.url == page.url %}{% assign n = forloop.index %}{% endif %}{% endfor %}
+{% assign parts = content | split: '<h2' %}
+{% assign words = content | number_of_words %}
+{% assign labels = "Resources,Feedback,Technologies,Difficulties,Next steps" | split: "," %}
+
+<main class="spread">
+  <nav class="spread-bar" aria-label="In this log">
+    <a href="{{ '/' | relative_url }}#logs">← Logs</a>
+    <span class="toc">
+      {% for l in labels %}<a href="#page-{{ forloop.index }}">{{ forloop.index }} {{ l }}</a>{% endfor %}
+    </span>
   </nav>
-  {{ content }}
-  <p class="back"><a href="{{ '/' | relative_url }}">← All logs</a></p>
-</article>
+
+  <article class="pages">
+    <section class="paper cover">
+      <p class="paper-no">Nº{{ n }}</p>
+      <h1>{{ page.title }}</h1>
+      <div class="cover-body">{{ parts[0] }}</div>
+      <dl class="credits">
+        <div><dt>Date</dt><dd>{{ page.date | date: "%-d %B %Y" }}</dd></div>
+        <div><dt>Read</dt><dd>{{ words | divided_by: 200 | plus: 1 }} min</dd></div>
+        <div><dt>By</dt><dd>{{ site.author }}</dd></div>
+      </dl>
+      <div class="dots dots-paper" aria-hidden="true"></div>
+      <span class="paper-page">1</span>
+    </section>
+
+    {% for part in parts offset: 1 %}
+    <section class="paper" id="page-{{ forloop.index }}">
+      <p class="paper-no">{{ forloop.index | prepend: "0" }} / 05</p>
+      <div class="paper-body"><h2{{ part }}</div>
+      <span class="paper-page">{{ forloop.index | plus: 1 }}</span>
+    </section>
+    {% endfor %}
+  </article>
+
+  <nav class="next-prev">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>Previous</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>Next</span>{{ page.next.title }}</a>{% endif %}
+  </nav>
+</main>
