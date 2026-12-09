@@ -8,18 +8,10 @@ The project itself (code, TouchDesigner, story) is in the `lusona` repository.
 
 ## Writing a post
 
-1. Add a file to `_posts/` named `YYYY-MM-DD-short-title.md`
-2. Start it with:
+Every post is a process log with five fixed sections: resources, feedback, technologies, difficulties and next steps.
 
-   ```
-   ---
-   layout: post
-   title: "Your title"
-   categories: [Development]
-   ---
-   ```
-
-   Categories: Research, Story, Design, Development, Feedback, Planning. A post can have more than one: `[Design, Story]`.
+1. Copy `_drafts/process-log-template.md` to `_posts/YYYY-MM-DD-week-X-title.md`
+2. Fill in the title, the one-line summary and the five sections. Keep the section headings as they are: the buttons at the top of each post link to them.
 3. Put images in `assets/images/` and use them with:
 
    ```

@@ -2,11 +2,15 @@
 layout: default
 ---
 <article class="post">
-  <p class="post-meta">
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
-    {% for c in page.categories %}<span class="tag">{{ c }}</span>{% endfor %}
-  </p>
+  <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
   <h1>{{ page.title }}</h1>
+  <nav class="toc" aria-label="In this log">
+    <a href="#resources-i-consulted">Resources</a>
+    <a href="#feedback-i-received">Feedback</a>
+    <a href="#technologies-i-investigated">Technologies</a>
+    <a href="#difficulties">Difficulties</a>
+    <a href="#next-steps">Next steps</a>
+  </nav>
   {{ content }}
-  <p class="back"><a href="{{ '/' | relative_url }}">← All posts</a></p>
+  <p class="back"><a href="{{ '/' | relative_url }}">← All logs</a></p>
 </article>

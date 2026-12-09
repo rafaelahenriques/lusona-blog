@@ -11,14 +11,6 @@ permalink: /:year/:month/:title/
 markdown: kramdown
 timezone: Europe/Brussels
 
-# Categories used on the blog, in this order
-category_list:
-  - Research
-  - Story
-  - Design
-  - Development
-  - Feedback
-  - Planning
 
 exclude:
   - README.md

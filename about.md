@@ -20,13 +20,14 @@ A lusona (plural: sona) is a sand drawing of the Chokwe and Luchazi peoples of e
 
 Can drawing a lusona in sand help visitors remember the story it tells?
 
-## Categories
+## How this blog works
 
-- **Research:** sources, precedents and what I learn
-- **Story:** The path to God, storyboard and animation
-- **Design:** the space, the sand table and the visitor's experience
-- **Development:** TouchDesigner, the depth camera and the drawing check
-- **Feedback:** pitches, coaching and playtests
-- **Planning:** milestones and what's next
+Every post is a process log that answers the same five questions:
+
+1. Which resources did I consult?
+2. What feedback did I receive?
+3. What technologies did I investigate? Benchmarks?
+4. What difficulties did I encounter? What am I stuck on?
+5. What is my plan of action for the next step? What would I approach differently or investigate further?
 
 </article>

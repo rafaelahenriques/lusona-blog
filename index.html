@@ -6,34 +6,25 @@ layout: default
   <p>Process blog for Lusona, an interactive sand installation about the sand drawings of the Chokwe and Luchazi peoples of eastern Angola.</p>
 </section>
 
-<div class="filters" role="group" aria-label="Filter by category">
-  <button class="filter active" data-cat="all">All</button>
-  {% for c in site.category_list %}<button class="filter" data-cat="{{ c }}">{{ c }}</button>{% endfor %}
-</div>
+<section class="questions">
+  <h2>Every log answers five questions</h2>
+  <ol>
+    <li>Which resources did I consult?</li>
+    <li>What feedback did I receive?</li>
+    <li>What technologies did I investigate? Benchmarks?</li>
+    <li>What difficulties did I encounter? What am I stuck on?</li>
+    <li>What is my plan of action for the next step?</li>
+  </ol>
+</section>
 
 <ul class="post-list">
   {% for post in site.posts %}
-  <li data-cats="{{ post.categories | join: ',' }}">
+  <li>
     <a href="{{ post.url | relative_url }}">
-      <p class="post-meta">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
-        {% for c in post.categories %}<span class="tag">{{ c }}</span>{% endfor %}
-      </p>
+      <p class="post-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></p>
       <h2>{{ post.title }}</h2>
-      <p>{{ post.excerpt | strip_html | truncate: 180 }}</p>
+      <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 180 }}</p>
     </a>
   </li>
   {% endfor %}
 </ul>
-
-<script>
-  document.querySelectorAll('.filter').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var cat = btn.dataset.cat;
-      document.querySelectorAll('.filter').forEach(function (b) { b.classList.toggle('active', b === btn); });
-      document.querySelectorAll('.post-list li').forEach(function (li) {
-        li.hidden = cat !== 'all' && li.dataset.cats.split(',').indexOf(cat) === -1;
-      });
-    });
-  });
-</script>
